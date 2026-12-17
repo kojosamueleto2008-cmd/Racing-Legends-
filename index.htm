@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racing Legends</title>
+<style>
+body{background:#222;color:white;text-align:center;font-family:Arial;margin:0}
+h1{color:#ffcc00}
+#road{width:300px;height:500px;background:#333;margin:10px auto;position:relative;overflow:hidden;border:3px solid white}
+#player{width:50px;height:80px;background:red;position:absolute;bottom:20px;left:125px;border-radius:10px}
+.enemy{width:50px;height:80px;background:yellow;position:absolute;border-radius:10px}
+button{font-size:30px;padding:15px 30px;margin:10px;background:#ffcc00;border:none;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>🏁 RACING LEGENDS 🏁</h1>
+<h2>Score: <span id="score">0</span></h2>
+<div id="road"><div id="player"></div></div>
+<button onclick="move(-1)">◀ LEFT</button>
+<button onclick="move(1)">RIGHT ▶</button>
+<p>Tap LEFT / RIGHT to dodge yellow cars!</p>
+<script>
+let x=125,score=0;
+let road=document.getElementById('road');
+function move(d){x+=d*60;if(x<0)x=0;if(x>250)x=250;document.getElementById('player').style.left=x+'px';}
+function makeEnemy(){let e=document.createElement('div');e.className='enemy';e.style.left=Math.floor(Math.random()*5)*55+'px';e.style.top='-80px';road.appendChild(e);let y=-80;let t=setInterval(()=>{y+=5;e.style.top=y+'px';if(y>500){clearInterval(t);e.remove();score++;document.getElementById('score').innerText=score;}if(y>380&&y<470&&Math.abs(parseInt(e.style.left)-x)<45){alert('Game Over! Score: '+score);location.reload();}},20);}
+setInterval(makeEnemy,1200);
+</script>
+</body>
+</html>
